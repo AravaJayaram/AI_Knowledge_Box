@@ -1,0 +1,130 @@
+[
+  {
+    "id": "q01",
+    "kind": "exact-term",
+    "answerable": true,
+    "question": "What is the capital of France?",
+    "expected_answer": "Paris",
+    "expected_sources": ["France facts"]
+  },
+  {
+    "id": "q02",
+    "kind": "exact-term",
+    "answerable": true,
+    "question": "What currency does Japan use?",
+    "expected_answer": "The yen",
+    "expected_sources": ["Japan facts"]
+  },
+  {
+    "id": "q03",
+    "kind": "exact-term",
+    "answerable": true,
+    "question": "At what temperature should green tea be brewed?",
+    "expected_answer": "80 degrees Celsius",
+    "expected_sources": ["Green tea"]
+  },
+  {
+    "id": "q04",
+    "kind": "exact-term",
+    "answerable": true,
+    "question": "How often are company laptops replaced?",
+    "expected_answer": "Every 36 months",
+    "expected_sources": ["Laptop refresh"]
+  },
+  {
+    "id": "q05",
+    "kind": "paraphrased",
+    "answerable": true,
+    "question": "Which city is the seat of France's government?",
+    "expected_answer": "Paris",
+    "expected_sources": ["France facts"]
+  },
+  {
+    "id": "q06",
+    "kind": "paraphrased",
+    "answerable": true,
+    "question": "What money is used in Japan?",
+    "expected_answer": "The yen",
+    "expected_sources": ["Japan facts"]
+  },
+  {
+    "id": "q07",
+    "kind": "paraphrased",
+    "answerable": true,
+    "question": "How hot should the water be for green tea?",
+    "expected_answer": "80 degrees Celsius",
+    "expected_sources": ["Green tea"]
+  },
+  {
+    "id": "q08",
+    "kind": "paraphrased",
+    "answerable": true,
+    "question": "On which days do employees need to be in the office?",
+    "expected_answer": "Tuesday, Wednesday, and Thursday",
+    "expected_sources": ["Office days"]
+  },
+  {
+    "id": "q09",
+    "kind": "multi-source",
+    "answerable": true,
+    "question": "What is the capital of France, and which museum in that city holds the Mona Lisa?",
+    "expected_answer": "Paris; the Louvre Museum",
+    "expected_sources": ["France facts", "Louvre note"]
+  },
+  {
+    "id": "q10",
+    "kind": "multi-source",
+    "answerable": true,
+    "question": "What is Japan's capital, and what is the subway system there called?",
+    "expected_answer": "Tokyo; Tokyo Metro",
+    "expected_sources": ["Japan facts", "Tokyo transit"]
+  },
+  {
+    "id": "q11",
+    "kind": "multi-source",
+    "answerable": true,
+    "question": "Which days are office days, and how often are laptops replaced?",
+    "expected_answer": "Tuesday, Wednesday, and Thursday; every 36 months",
+    "expected_sources": ["Office days", "Laptop refresh"]
+  },
+  {
+    "id": "q12",
+    "kind": "multi-source",
+    "answerable": true,
+    "question": "What is the capital of France, and what is the capital of Japan?",
+    "expected_answer": "Paris and Tokyo",
+    "expected_sources": ["France facts", "Japan facts"]
+  },
+  {
+    "id": "q13",
+    "kind": "unanswerable",
+    "answerable": false,
+    "question": "What is the capital of Spain?",
+    "expected_answer": "I don't know based on your saved content.",
+    "expected_sources": []
+  },
+  {
+    "id": "q14",
+    "kind": "unanswerable",
+    "answerable": false,
+    "question": "How many moons does Mars have?",
+    "expected_answer": "I don't know based on your saved content.",
+    "expected_sources": []
+  },
+  {
+    "id": "q15",
+    "kind": "unanswerable",
+    "answerable": false,
+    "question": "Who wrote Hamlet?",
+    "expected_answer": "I don't know based on your saved content.",
+    "expected_sources": []
+  },
+  {
+    "id": "q16",
+    "kind": "unanswerable",
+    "answerable": false,
+    "question": "What is the boiling point of water at sea level?",
+    "expected_answer": "I don't know based on your saved content.",
+    "expected_sources": []
+  }
+]

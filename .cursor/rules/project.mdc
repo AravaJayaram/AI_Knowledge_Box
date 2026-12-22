@@ -1,0 +1,23 @@
+---
+alwaysApply: true
+---
+Project: AI Knowledge Inbox. A single-user app to save notes and URLs and ask questions over them with a simple RAG pipeline. It is a take-home assignment: small, production-style, runs locally.
+
+Stack: FastAPI (backend/), React + Vite + TypeScript (frontend/), SQLite, NumPy cosine similarity, OpenAI Python SDK pointed at Ollama by default.
+
+Do not add: auth, Docker, Kubernetes, Celery, Redis, LangChain, LlamaIndex, external vector databases, hybrid search, rerankers or any feature I did not ask for.
+
+Code quality:
+- Separate concerns: routes handle HTTP only, services hold logic, repositories hold SQL.
+- No god files. Split a file when it has more than one job.
+- No copy-pasted logic. Use clear, descriptive names.
+- Type hints and Pydantic models on all API input and output.
+- Comment every non-obvious decision with WHY it was made and the tradeoff. Do not comment what the code already says.
+
+Debuggability:
+- Structured JSON logs with request_id, event, item_id where relevant, and duration_ms.
+- Never log API keys or full content.
+- Every error response: {"error": {"code", "message", "request_id"}} with a sensible HTTP status. Messages say what failed and what to do.
+- Never swallow exceptions.
+
+Working style: build only the stage I give you. When done, list the files changed, how to verify, and the key decisions with reasons in under 10 lines. Ask if something is ambiguous.
