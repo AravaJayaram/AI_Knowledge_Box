@@ -86,11 +86,16 @@ async def process_ingested_item(item_id: str, request_id: str) -> None:
             return
 
         text = item.raw_content
+        title = item.title
         if item.source_type == "url":
             text = await _fetch_and_store_url(item_id, item.url or "")
+            # Fetch can replace the hostname placeholder with the page title.
+            refreshed = await run_db(get_item, item_id)
+            if refreshed is not None:
+                title = refreshed.title
 
         chunks = await _chunk_item(item_id, text)
-        embeddings = await _embed_item(item_id, chunks)
+        embeddings = await _embed_item(item_id, chunks, title)
         await _store_chunks(item_id, chunks, embeddings)
         await run_db(mark_item_ready, item_id)
         log_event(
@@ -156,9 +161,13 @@ async def _chunk_item(item_id: str, text: str) -> list[str]:
     return chunks
 
 
-async def _embed_item(item_id: str, chunks: list[str]) -> list[bytes]:
+async def _embed_item(item_id: str, chunks: list[str], title: str) -> list[bytes]:
     started = time.perf_counter()
-    embeddings = await embed_documents(chunks)
+    # Titles often hold the only name or identifier. Embedding them with the
+    # chunk lets a query match that label. Stored and displayed text stays the
+    # raw chunk so citations never show the title prefix.
+    embed_texts = [_embed_text(title, chunk) for chunk in chunks]
+    embeddings = await embed_documents(embed_texts)
     log_event(
         logger,
         "ingest_embedded",
@@ -167,6 +176,13 @@ async def _embed_item(item_id: str, chunks: list[str]) -> list[bytes]:
         chunk_count=len(chunks),
     )
     return embeddings
+
+
+def _embed_text(title: str, chunk: str) -> str:
+    stripped = title.strip()
+    if not stripped:
+        return chunk
+    return f"{stripped}\n\n{chunk}"
 
 
 async def _store_chunks(item_id: str, chunks: list[str], embeddings: list[bytes]) -> None:

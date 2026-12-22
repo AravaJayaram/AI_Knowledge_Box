@@ -16,9 +16,8 @@ from app.repositories.items import get_item
 from app.repositories.sqlite import run_db
 from app.services.ingestion import accept_note, process_ingested_item
 from app.services.items import prepare_database
-from app.services.llm import generate_answer
-from app.services.prompt import UNKNOWN_ANSWER, build_messages
-from app.services.retriever import RetrievedSource, retrieve_sources
+from app.services.prompt import UNKNOWN_ANSWER
+from app.services.query import QuerySource, answer_question
 from evals.judge import judge_answer, load_judge_config
 
 _EVAL_DIR = Path(__file__).resolve().parent
@@ -89,18 +88,16 @@ async def _ingest_corpus(notes: list[CorpusNote]) -> None:
 
 
 async def _evaluate_question(golden: GoldenQuestion) -> QuestionResult:
-    retrieval = await retrieve_sources(golden.question)
-    sources = retrieval.sources
+    # answer_question() owns retrieval, MIN_SCORE refusal, generation, and
+    # citation cleanup. Reimplementing that here would let the eval drift
+    # from POST /query.
+    result = await answer_question(golden.question)
+    sources = result.sources
     retrieved_titles = [source.title for source in sources]
     retrieved_scores = [source.score for source in sources]
     top_score = retrieved_scores[0] if retrieved_scores else None
     sources_text = _format_sources(sources)
-
-    if not sources:
-        answer = UNKNOWN_ANSWER
-    else:
-        answer = await generate_answer(build_messages(golden.question, sources))
-
+    answer = result.answer
     unknown = answer.strip() == UNKNOWN_ANSWER
     recall = None
     if golden.answerable:
@@ -151,7 +148,7 @@ def _load_golden() -> list[GoldenQuestion]:
     ]
 
 
-def _format_sources(sources: list[RetrievedSource]) -> str:
+def _format_sources(sources: list[QuerySource]) -> str:
     if not sources:
         return "(no sources retrieved)"
     return "\n\n".join(

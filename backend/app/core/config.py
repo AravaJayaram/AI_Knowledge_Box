@@ -32,7 +32,9 @@ class Settings(BaseSettings):
     # Default "none" disables Qwen thinking tokens. An empty value omits the
     # parameter entirely because some OpenAI-compatible providers reject it.
     llm_reasoning_effort: str = "none"
-    llm_timeout_seconds: float = Field(default=60.0, gt=0)
+    # 120s covers a cold local 9B load plus generation. 60s was enough after
+    # the model was warm, but the first request after startup often exceeded it.
+    llm_timeout_seconds: float = Field(default=120.0, gt=0)
 
     embedding_base_url: str = "http://localhost:11434/v1"
     embedding_api_key: str = "ollama"

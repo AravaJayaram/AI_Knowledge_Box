@@ -28,6 +28,7 @@ class QuerySource:
     url: str | None
     source_type: Literal["note", "url"]
     snippet: str
+    text: str
     score: float
 
 
@@ -85,6 +86,7 @@ async def answer_question(question: str) -> QueryResult:
                 url=source.url,
                 source_type=source.source_type,
                 snippet=source.snippet,
+                text=source.text,
                 score=source.score,
             )
             for source in retrieval.sources

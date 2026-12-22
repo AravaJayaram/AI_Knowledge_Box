@@ -22,10 +22,14 @@ async def generate_answer(messages: list[dict[str, str]]) -> str:
     if settings.llm_reasoning_effort_param is not None:
         request_kwargs["reasoning_effort"] = settings.llm_reasoning_effort_param
 
+    # Do not retry chat generation. A timed-out local completion is usually
+    # still running or still loading, so a second call waits for the same work
+    # again. Embedding retries stay enabled because those calls are short.
     async with AsyncOpenAI(
         base_url=settings.llm_base_url,
         api_key=settings.llm_api_key,
         timeout=settings.llm_timeout_seconds,
+        max_retries=0,
     ) as client:
         try:
             response = await client.chat.completions.create(**request_kwargs)

@@ -36,6 +36,10 @@ export function useAsk() {
 
     setLoading(true)
     setError(null)
+    setAnswer(null)
+    setSources([])
+    setCited([])
+    setGrounded(null)
 
     try {
       const result = await askQuestion(trimmed, controller.signal)
@@ -54,6 +58,10 @@ export function useAsk() {
         return
       }
       setError(readableError(caught))
+      setAnswer(null)
+      setSources([])
+      setCited([])
+      setGrounded(null)
     } finally {
       if (!controller.signal.aborted) {
         setLoading(false)

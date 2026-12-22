@@ -1,44 +1,45 @@
 id,kind,answerable,question,expected_answer,expected_sources,retrieved_titles,top_score,recall,answer,unknown,judge_supported,unsupported_claims,sources
-q01,exact-term,True,What is the capital of France?,Paris,France facts,France facts; Louvre note,0.7077,1.00,Paris is the capital of France [1].,False,True,[],"[1] title=France facts
+q01,exact-term,True,What is the capital of France?,Paris,France facts,France facts; Louvre note,0.8090,1.00,Paris is the capital of France [1].,False,True,[],"[1] title=France facts
 Paris is the capital of France. The city is known for the Eiffel Tower.
 
 [2] title=Louvre note
 The Louvre Museum is in Paris. It holds the Mona Lisa."
-q02,exact-term,True,What currency does Japan use?,The yen,Japan facts,Japan facts,0.7523,1.00,Japan uses the yen as its currency [1].,False,True,[],"[1] title=Japan facts
+q02,exact-term,True,What currency does Japan use?,The yen,Japan facts,Japan facts,0.7929,1.00,Japan uses the yen as its currency [1].,False,True,[],"[1] title=Japan facts
 Tokyo is the capital of Japan. Japan uses the yen as its currency."
-q03,exact-term,True,At what temperature should green tea be brewed?,80 degrees Celsius,Green tea,Green tea,0.7727,1.00,Green tea should be brewed with water at 80 degrees Celsius [1].,False,True,[],"[1] title=Green tea
+q03,exact-term,True,At what temperature should green tea be brewed?,80 degrees Celsius,Green tea,Green tea,0.8207,1.00,Green tea should be brewed with water at 80 degrees Celsius [1].,False,True,[],"[1] title=Green tea
 Brew green tea with water at 80 degrees Celsius."
-q04,exact-term,True,How often are company laptops replaced?,Every 36 months,Laptop refresh,Laptop refresh,0.7773,1.00,Company laptops are replaced every 36 months [1].,False,True,[],"[1] title=Laptop refresh
+q04,exact-term,True,How often are company laptops replaced?,Every 36 months,Laptop refresh,Laptop refresh,0.8203,1.00,Company laptops are replaced every 36 months [1].,False,True,[],"[1] title=Laptop refresh
 Company laptops are replaced every 36 months."
-q05,paraphrased,True,Which city is the seat of France's government?,Paris,France facts,France facts,0.5768,1.00,Paris is the capital of France [1].,False,True,[],"[1] title=France facts
+q05,paraphrased,True,Which city is the seat of France's government?,Paris,France facts,France facts,0.6774,1.00,Paris is the capital of France [1].,False,True,[],"[1] title=France facts
 Paris is the capital of France. The city is known for the Eiffel Tower."
-q06,paraphrased,True,What money is used in Japan?,The yen,Japan facts,Japan facts,0.6910,1.00,Japan uses the yen as its currency [1].,False,True,[],"[1] title=Japan facts
+q06,paraphrased,True,What money is used in Japan?,The yen,Japan facts,Japan facts,0.7231,1.00,Japan uses the yen as its currency [1].,False,True,[],"[1] title=Japan facts
 Tokyo is the capital of Japan. Japan uses the yen as its currency."
-q07,paraphrased,True,How hot should the water be for green tea?,80 degrees Celsius,Green tea,Green tea,0.7668,1.00,You should brew green tea with water at 80 degrees Celsius [1].,False,True,[],"[1] title=Green tea
+q07,paraphrased,True,How hot should the water be for green tea?,80 degrees Celsius,Green tea,Green tea,0.8045,1.00,You should brew green tea with water at 80 degrees Celsius [1].,False,True,[],"[1] title=Green tea
 Brew green tea with water at 80 degrees Celsius."
-q08,paraphrased,True,On which days do employees need to be in the office?,"Tuesday, Wednesday, and Thursday",Office days,Office days,0.7097,1.00,"Employees work from the office on Tuesday, Wednesday, and Thursday [1].",False,True,[],"[1] title=Office days
+q08,paraphrased,True,On which days do employees need to be in the office?,"Tuesday, Wednesday, and Thursday",Office days,Office days,0.7473,1.00,"Employees need to be in the office on Tuesday, Wednesday, and Thursday [1].",False,True,[],"[1] title=Office days
 Employees work from the office on Tuesday, Wednesday, and Thursday."
-q09,multi-source,True,"What is the capital of France, and which museum in that city holds the Mona Lisa?",Paris; the Louvre Museum,France facts; Louvre note,Louvre note; France facts,0.7754,1.00,"The capital of France is Paris [2]. The Louvre Museum, located in Paris, holds the Mona Lisa [1].",False,True,[],"[1] title=Louvre note
+q09,multi-source,True,"What is the capital of France, and which museum in that city holds the Mona Lisa?",Paris; the Louvre Museum,France facts; Louvre note,Louvre note; France facts,0.7354,1.00,"The capital of France is Paris [2]. The Louvre Museum, located in Paris, holds the Mona Lisa [1].",False,True,[],"[1] title=Louvre note
 The Louvre Museum is in Paris. It holds the Mona Lisa.
 
 [2] title=France facts
 Paris is the capital of France. The city is known for the Eiffel Tower."
-q10,multi-source,True,"What is Japan's capital, and what is the subway system there called?",Tokyo; Tokyo Metro,Japan facts; Tokyo transit,Tokyo transit; Japan facts,0.7191,1.00,Japan's capital is Tokyo [2]. The subway system in Tokyo is called Tokyo Metro [1].,False,True,[],"[1] title=Tokyo transit
-Tokyo Metro is the name of the subway system in Tokyo.
+q10,multi-source,True,"What is Japan's capital, and what is the subway system there called?",Tokyo; Tokyo Metro,Japan facts; Tokyo transit,Japan facts; Tokyo transit,0.6962,1.00,Japan's capital is Tokyo [1]. The subway system in Tokyo is called Tokyo Metro [2].,False,True,[],"[1] title=Japan facts
+Tokyo is the capital of Japan. Japan uses the yen as its currency.
+
+[2] title=Tokyo transit
+Tokyo Metro is the name of the subway system in Tokyo."
+q11,multi-source,True,"Which days are office days, and how often are laptops replaced?","Tuesday, Wednesday, and Thursday; every 36 months",Office days; Laptop refresh,Office days; Laptop refresh,0.6472,1.00,"Employees work from the office on Tuesday, Wednesday, and Thursday [1]. Company laptops are replaced every 36 months [2].",False,True,[],"[1] title=Office days
+Employees work from the office on Tuesday, Wednesday, and Thursday.
+
+[2] title=Laptop refresh
+Company laptops are replaced every 36 months."
+q12,multi-source,True,"What is the capital of France, and what is the capital of Japan?",Paris and Tokyo,France facts; Japan facts,France facts; Japan facts,0.7030,1.00,The capital of France is Paris [1]. The capital of Japan is Tokyo [2].,False,True,[],"[1] title=France facts
+Paris is the capital of France. The city is known for the Eiffel Tower.
 
 [2] title=Japan facts
 Tokyo is the capital of Japan. Japan uses the yen as its currency."
-q11,multi-source,True,"Which days are office days, and how often are laptops replaced?","Tuesday, Wednesday, and Thursday; every 36 months",Office days; Laptop refresh,Laptop refresh; Office days,0.6165,1.00,"Employees work from the office on Tuesday, Wednesday, and Thursday [2]. Company laptops are replaced every 36 months [1].",False,True,[],"[1] title=Laptop refresh
-Company laptops are replaced every 36 months.
-
-[2] title=Office days
-Employees work from the office on Tuesday, Wednesday, and Thursday."
-q12,multi-source,True,"What is the capital of France, and what is the capital of Japan?",Paris and Tokyo,France facts; Japan facts,Japan facts; France facts,0.6242,1.00,The capital of France is Paris [2]. The capital of Japan is Tokyo [1].,False,True,[],"[1] title=Japan facts
-Tokyo is the capital of Japan. Japan uses the yen as its currency.
-
-[2] title=France facts
+q13,unanswerable,False,What is the capital of Spain?,I don't know based on your saved content.,,France facts,0.5089,,I don't know based on your saved content.,True,,[],"[1] title=France facts
 Paris is the capital of France. The city is known for the Eiffel Tower."
-q13,unanswerable,False,What is the capital of Spain?,I don't know based on your saved content.,,,,,I don't know based on your saved content.,True,,[],(no sources retrieved)
 q14,unanswerable,False,How many moons does Mars have?,I don't know based on your saved content.,,,,,I don't know based on your saved content.,True,,[],(no sources retrieved)
 q15,unanswerable,False,Who wrote Hamlet?,I don't know based on your saved content.,,,,,I don't know based on your saved content.,True,,[],(no sources retrieved)
 q16,unanswerable,False,What is the boiling point of water at sea level?,I don't know based on your saved content.,,,,,I don't know based on your saved content.,True,,[],(no sources retrieved)

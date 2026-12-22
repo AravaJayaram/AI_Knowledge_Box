@@ -6,7 +6,7 @@ SQLite is an on-disk file at `backend/data/knowledge.db`.
 
 ## Setup
 
-From a fresh clone.
+From a fresh clone. This setup was verified with Python 3.13.13 and Node 26.0.0.
 
 1. Install [Ollama](https://ollama.com) and start it (`ollama serve` if it is not already running).
 2. Pull the default models:
@@ -37,7 +37,11 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL (usually `http://127.0.0.1:5173`). The UI calls `/api/...`; Vite proxies that to `http://127.0.0.1:8000` and strips `/api`. `GET /health` returns `{"status":"ok"}`.
+Open the URL Vite prints in the terminal. The UI calls `/api/...`; Vite proxies that to `http://127.0.0.1:8000` and strips `/api`. `GET /health` returns `{"status":"ok"}`.
+
+The first request after startup is slow while Ollama loads the chat model.
+
+Document chunks are embedded as `"<title>\n\n<chunk>"` when the item has a title. Stored and displayed chunk text stays the raw chunk. Re-add existing items after this change so their vectors include the title.
 
 ## Hosted OpenAI-compatible provider
 
@@ -213,7 +217,7 @@ Save the uvicorn output, then grep that id:
 grep '71b88d25-2643-4667-a506-de774477b2bb' backend.log
 ```
 
-Follow `http_request`, then ingest events (`ingest_accepted`, `ingest_fetched`, `ingest_chunked`, `ingest_embedded`, `ingest_stored`, `ingest_ready` / `ingest_failed`) or query events (`query_retrieved`, `query_answered`). Logs omit API keys and full note or page text.
+Follow `http_request`, then ingest events (`ingest_accepted`, `ingest_fetched`, `ingest_chunked`, `ingest_embedded`, `ingest_stored`, `ingest_ready` / `ingest_failed`) or query events (`query_retrieved`, `query_skipped_generation`, `query_answered`). Logs omit API keys and full note or page text.
 
 Common errors:
 
